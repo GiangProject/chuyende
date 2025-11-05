@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ Thống Nông Nghiệp Thông Minh</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/chat.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="#">SmartAgri 🌿</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#prediction">
+                            <i class="fas fa-microscope"></i> Dự Đoán Sâu Bệnh
+                        </a>
+                    </li>
+                </ul>
+
+                <ul class="navbar-nav d-flex">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#weatherModal">
+                            <i class="fas fa-cloud"></i> Tra cứu Thời tiết
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#chatModal">
+                            <i class="fas fa-comments"></i> Tư vấn Chat
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="spinner-border text-success" style="width: 3rem; height: 3rem;" role="status"></div>
+        <div class="loading-text">Đang Phân Tích Hình Ảnh...</div>
+    </div>
+
+    <div class="modal fade" id="weatherModal" tabindex="-1" aria-labelledby="weatherModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="weatherModalLabel"><i class="fas fa-cloud"></i> Tra Cứu Thời Tiết Canh
+                        Tác</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="modalLocationInput" class="form-label fw-bold">Vị trí Canh tác (Thành
+                            phố/Tỉnh):</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="modalLocationInput"
+                                placeholder="Nhập tên thành phố/tỉnh..." list="locationSuggestions">
+                            <button class="btn btn-primary" type="button" id="modalGetWeatherBtn">
+                                <i class="fas fa-sync-alt"></i> Tra cứu
+                            </button>
+                        </div>
+                        <datalist id="locationSuggestions"></datalist>
+
+                    </div>
+
+                    <div id="modalWeatherResults" class="card mt-4 p-3 bg-light" style="display: none;">
+                        <p class="mb-1 fw-bold text-success">🌤️ Dữ liệu Thời tiết Đã Tra Cứu:</p>
+                        <p id="modalWeatherInfo" class="mb-0 small"></p>
+                        <small class="text-danger mt-2" id="weatherStatusMessage" style="display: none;">Lỗi tra cứu.
+                            Vui lòng kiểm tra tên thành phố.</small>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"
+                        id="modalCloseBtn">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="recommendationModal" tabindex="-1" aria-labelledby="recommendationModalLabel"
+        aria-hidden="true">
+    </div>
+    <div class="modal fade" id="chatModal" tabindex="-1" aria-labelledby="chatModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title" id="chatModalLabel"><i class="fas fa-comments"></i> Tư Vấn Chuyên Gia AI
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body p-0">
+                    <div id="chatMessagesContainer" class="p-3" style="max-height: 400px; overflow-y: auto;">
+                        <div class="d-flex justify-content-start mb-3">
+                            <div class="card p-2 shadow-sm bg-light message-bubble" style="max-width: 80%;">
+                                Chào bạn! Tôi là chuyên gia AI của SmartAgri. Tôi có thể giúp bạn giải đáp các thắc mắc
+                                về
+                                bệnh cây trồng và khuyến nghị xử lý.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="border-top p-3">
+                        <div class="input-group">
+                            <textarea class="form-control" id="chatInput" placeholder="Nhập câu hỏi của bạn..."
+                                rows="1"></textarea>
+                            <button class="btn btn-success" type="button" id="chatSendBtn">
+                                <i class="fas fa-paper-plane"></i> Gửi
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="prediction" class="app-card container">
+        <h1 class="text-center header-title">DỰ ĐOÁN SÂU BỆNH CÂY TRỒNG</h1>
+        <hr class="my-4">
+
+        <form id="uploadForm" class="row g-4">
+            <div class="col-md-6 d-flex flex-column">
+                <label for="imageUpload" class="form-label fs-5">Tải Ảnh Lá Cây:</label>
+                <input class="form-control" type="file" id="imageUpload" accept="image/*" required>
+                <div class="text-center border p-3 rounded preview-box">
+                    <img id="preview" src="#" alt="Ảnh xem trước" class="img-fluid">
+                    <p id="previewPlaceholder" class="text-muted m-0 p-4">Ảnh xem trước sẽ hiển thị tại đây.</p>
+                </div>
+
+                <div class="mt-4">
+                    <label for="farmerName" class="form-label">Họ và Tên (Tùy chọn):</label>
+                    <input type="text" class="form-control" id="farmerName" placeholder="Ví dụ: Nguyễn Văn A">
+                </div>
+
+                <div id="weatherResults" style="display: none;">
+                    <p id="weatherInfo" data-temp="" data-humidity=""></p>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <h2 class="fs-5 fw-bold mb-3">2. Tham số Môi trường (Cần thiết cho Dự đoán)</h2>
+
+                <div class="card p-3 mb-4 option-card">
+                    <p class="mb-3 fw-bold text-dark">Khu vực có thay đổi nhiệt độ đột ngột trong 24h qua không?</p>
+                    <ul class="list-group list-group-horizontal-sm custom-radio-group">
+                        <li class="list-group-item flex-fill p-0 border-0">
+                            <input class="form-check-input me-1" type="radio" name="tempChange" id="tempChangeYes"
+                                value="Có" hidden>
+                            <label class="btn btn-outline-secondary w-100" for="tempChangeYes">Có</label>
+                        </li>
+                        <li class="list-group-item flex-fill p-0 border-0">
+                            <input class="form-check-input me-1" type="radio" name="tempChange" id="tempChangeNo"
+                                value="Không" hidden checked>
+                            <label class="btn btn-outline-secondary w-100" for="tempChangeNo">Không</label>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="card p-3 mb-4 option-card">
+                    <p class="mb-3 fw-bold text-dark">Vùng đất có bị ngập úng hoặc quá khô hạn không?</p>
+                    <ul class="list-group list-group-horizontal custom-radio-group">
+                        <li class="list-group-item flex-fill p-0 border-0">
+                            <input class="form-check-input me-1" type="radio" name="soilCondition" id="soilConditionWet"
+                                value="Ngập úng" hidden>
+                            <label class="btn btn-outline-secondary w-100" for="soilConditionWet">Ngập úng</label>
+                        </li>
+                        <li class="list-group-item flex-fill p-0 border-0">
+                            <input class="form-check-input me-1" type="radio" name="soilCondition" id="soilConditionDry"
+                                value="Khô hạn" hidden>
+                            <label class="btn btn-outline-secondary w-100" for="soilConditionDry">Khô hạn</label>
+                        </li>
+                        <li class="list-group-item flex-fill p-0 border-0">
+                            <input class="form-check-input me-1" type="radio" name="soilCondition"
+                                id="soilConditionNormal" value="Bình thường" hidden checked>
+                            <label class="btn btn-outline-secondary w-100" for="soilConditionNormal">Bình thường</label>
+                        </li>
+                    </ul>
+                </div>
+
+                <button type="button" id="predictBtn" class="btn btn-lg btn-success w-100 mt-4">
+                    <i class="fas fa-search"></i> PHÂN TÍCH VÀ DỰ ĐOÁN
+                </button>
+            </div>
+        </form>
+
+        <hr class="my-5">
+
+        <div id="resultsContainer" style="display: none;">
+            <h2 class="h4 text-center mb-4 text-primary">📊 KẾT QUẢ DỰ ĐOÁN</h2>
+            <div id="predictionsList" class="row g-3">
+            </div>
+            <div id="recommendationModalContainer"></div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/app.js"></script>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</body>
+
+</html>

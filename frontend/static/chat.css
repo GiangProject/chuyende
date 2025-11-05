@@ -1,0 +1,32 @@
+/* frontend/static/chat.css */
+
+/* Đảm bảo khung Modal Content hiện màu trắng */
+#chatModal .modal-content {
+    background-color: #ffffff;
+    border-radius: 10px;
+}
+
+/* Định dạng bong bóng chat */
+.message-bubble {
+    border-radius: 18px;
+    padding: 8px 15px;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    word-wrap: break-word;
+    max-width: 80%;
+}
+
+/* Tin nhắn AI và khu vực cuộn */
+#chatMessagesContainer {
+    max-height: 400px;
+    overflow-y: auto;
+    background-color: #f9f9f9;
+    color: #333;
+}
+
+/* Định dạng tin nhắn người dùng (Sender: user) */
+.justify-content-end .message-bubble {
+    background-color: var(--primary-color) !important;
+    color: white !important;
+    margin-right: 10px;
+}

@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+torch # (Để load model.pt hoặc cho ONNX Runtime)
+onnxruntime
+Pillow
+numpy
+timm # (Nếu bạn cần để tái tạo lại model)
+scikit-learn # (Để tái tạo logic tiền xử lý)
+python-multipart
